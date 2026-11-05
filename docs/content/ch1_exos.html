@@ -431,7 +431,6 @@ $$
 \newcommand{\dtv}{\mathrm{d}_{\mathrm{TV}}}
 \newcommand{\emv}{\hat{\theta}_{\mathrm{emv}}}
 \newcommand{\ent}{\mathrm{Ent}}
-\newcommand{\tr}{\mathrm{tr}}
 $$
 </p></div>
 
@@ -510,6 +509,75 @@ $$
 </ol></li>
 </ol>
 <p>La formule de Greiner donne donc le lien entre le coefficient de corrélation de Pearson et le coefficient de Kendall. Remarquons que dans la démonstration, on a implicitement calculé <span class="math inline">\(\mathbb{P}(A \text{ et } B \text{ ont le même signe})\)</span> pour n’importe quel couple de variables aléatoires gaussiennes, ce qui n’est pas si évident.</p>
+</div>
+<div id="exr-sp500" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5 (S&amp;P 500 et CAC 40)</strong></span> On observe les cours de clôture quotidiens du S&amp;P 500, du 5 novembre 1976 au 4 novembre 2026, et du CAC 40, du 1er mars 1990 au 5 novembre 2026. On note <span class="math inline">\(R_t = \log(P_t/P_{t-1})\)</span> le rendement logarithmique.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/sp_cac_niveaux.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Cours de clôture.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/sp_cac_rendements.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Rendements logarithmiques quotidiens.</figcaption>
+</figure>
+</div>
+<p>La moyenne et l’écart-type sont en pourcents par jour, et le ratio de Sharpe est <span class="math inline">\(\zeta = \mu/\sigma\)</span>.</p>
+<p>S&amp;P 500.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>moyenne (%)</th>
+<th>écart-type (%)</th>
+<th>skewness</th>
+<th>kurtosis</th>
+<th>Sharpe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.034</td>
+<td>1.10</td>
+<td><span class="math inline">\(-1.04\)</span></td>
+<td>27.71</td>
+<td>0.031</td>
+</tr>
+</tbody>
+</table>
+<p>CAC 40.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>moyenne (%)</th>
+<th>écart-type (%)</th>
+<th>skewness</th>
+<th>kurtosis</th>
+<th>Sharpe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.016</td>
+<td>1.33</td>
+<td><span class="math inline">\(-0.20\)</span></td>
+<td>8.97</td>
+<td>0.012</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Interpréter.</li>
+<li>Voici l’autocorrélation empirique des rendements <span class="math inline">\(R_t\)</span>, puis celle des rendements absolus <span class="math inline">\(|R_t|\)</span>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/sp_cac_acf.png" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Autocorrélations.</figcaption>
+</figure>
+</div>
+<p>Interpréter.</p>
 </div>
 
 
