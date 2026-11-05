@@ -74,4 +74,35 @@ On note cette fonction $I(r)$.
 La formule de Greiner donne donc le lien entre le coefficient de corrélation de Pearson et le coefficient de Kendall. Remarquons que dans la démonstration, on a implicitement calculé $\mathbb{P}(A \text{ et } B \text{ ont le même signe})$ pour n'importe quel couple de variables aléatoires gaussiennes, ce qui n'est pas si évident. 
 :::
 
+:::{#exr-sp500}
+## S&P 500 et CAC 40
+
+On observe les cours de clôture quotidiens du S&P 500, du 5 novembre 1976 au 4 novembre 2026, et du CAC 40, du 1er mars 1990 au 5 novembre 2026. On note $R_t = \log(P_t/P_{t-1})$ le rendement logarithmique.
+
+![Cours de clôture.](/images/sp_cac_niveaux.png){width=80%}
+
+![Rendements logarithmiques quotidiens.](/images/sp_cac_rendements.png){width=80%}
+
+La moyenne et l'écart-type sont en pourcents par jour, et le ratio de Sharpe est $\zeta = \mu/\sigma$.
+
+S&P 500.
+
+| moyenne (%) | écart-type (%) | skewness | kurtosis | Sharpe |
+| ---- | ---- | ---- | ---- | ---- |
+| 0.034 | 1.10 | $-1.04$ | 27.71 | 0.031 |
+
+CAC 40.
+
+| moyenne (%) | écart-type (%) | skewness | kurtosis | Sharpe |
+| ---- | ---- | ---- | ---- | ---- |
+| 0.016 | 1.33 | $-0.20$ | 8.97 | 0.012 |
+
+1. Interpréter.
+2. Voici l'autocorrélation empirique des rendements $R_t$, puis celle des rendements absolus $|R_t|$.
+
+![Autocorrélations.](/images/sp_cac_acf.png){width=85%}
+
+Interpréter.
+:::
+
 [^va]: Ici, on utilise la variance "non corrigée", à savoir $n^{-1}\sum_{i=1}^n (R_i - \bar{R})^2$. 

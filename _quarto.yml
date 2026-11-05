@@ -13,6 +13,10 @@ book:
   chapters:
      - index.qmd
      - content/ch1.qmd
+     - content/ch1_moments.qmd
+     - content/ch1_corr.qmd
+     - content/ch1_dist.qmd
+     - content/ch1_exos.qmd
      - content/ch2.qmd
      - content/ch2_1.qmd
      - content/ch2_ex.qmd
@@ -31,16 +35,23 @@ book:
      - content/ch6_0.qmd
      - content/ch6_1.qmd
      - content/ch6_2.qmd
+     - content/AIC.qmd
      - content/ch6_ex.qmd
      - content/ch6_3.qmd
      - content/ch6_4.qmd
+     - content/ch6_ex2.qmd
      - content/problemes.qmd
      - content/ch7_0.qmd
      - content/ch7_1.qmd
      - content/ch7_ex.qmd
-     - content/ch8_0.qmd
+     - content/bayes1.qmd
+     - content/bayes2.qmd
+     - content/bayes_ex.qmd
+     - content/tweedie.qmd
+     - content/kalman.qmd
      - content/references.qmd
      - content/ref.qmd
+     - content/app0.qmd
      - content/app1.qmd
      - content/app3.qmd
      - content/app2.qmd
