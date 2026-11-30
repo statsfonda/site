@@ -16,27 +16,48 @@ Typiquement, si l'on cherche une loi centrée réduite, on cherche $P$ parmi les
 
 Il est donc nécessaire de restreindre l'ensemble dans lequel on cherche $P$, et ne considérer que les lois vérifiant ces contraintes (les « lois admissibles »). Or, les contraintes comme celles ci-dessus sont vérifiées par énormément de lois. Laquelle choisir ? Si la seule information sur $P$ est la contrainte $E[T(X)]=c$, on veut choisir parmi celle qui est « la plus aléatoire possible » : autrement dit, **la loi d'entropie maximale**. 
 
-Le théorème de Boltzmann-Gibbs doit que les lois d'entropie maximale vérifiant des contraintes de moyennes sont *exactement* les lois exponentielles.  
+Cette question admet en fait deux formulations, et le théorème ci-dessous les rassemble. 
+
+On peut d'abord ne fixer *aucune* contrainte. On se donne un paramètre $\theta$, et on cherche la densité $f$ qui maximise 
+$$\ent(f) + E_f[\langle \theta, T(X)\rangle]$$
+parmi toutes les densités, sans restriction. L'entropie pousse vers le désordre ; le second terme favorise les lois pour lesquelles $T(X)$ est aligné avec $\theta$, mais il n'impose pas la valeur de cette moyenne. C'est le **principe variationnel de Gibbs**. Sa démonstration est très simple : elle ne repose que sur la positivité de la divergence de Kullback-Leibler. 
+
+On peut au contraire fixer la contrainte $E[T(X)]=c$, et maximiser l'entropie seule, mais seulement parmi les lois admissibles. C'est le **principe de Boltzmann-Gibbs**. Ici, $\theta$ n'est plus donné : c'est l'inconnue du problème, le multiplicateur de Lagrange qui sert à réaliser la contrainte. La démonstration demande un peu plus de travail. 
+
+La différence est donc uniquement dans ce qui est donné et ce qui est cherché. Dans le résultat non conditionnel, $\theta$ est fixé et la moyenne $E_\theta[T]$ s'en déduit. Dans le résultat contraint, la moyenne $c$ est fixée et on cherche le $\theta$ qui la réalise. Dans les deux cas, la loi optimale est une loi du modèle exponentiel associé à $T$.
 
 
 :::{#thm-boltzmann-gibbs}
 
-### Principe d'entropie maximale de Boltzmann-Gibbs
+### Principes de Gibbs et de Boltzmann
 
+Soit $T:\mathbb{R}^d \to \mathbb{R}^p$. On note $\ent(f) = -\int f(x)\ln f(x)\,\nu(dx)$ l'entropie d'une densité $f$ par rapport à la mesure de référence $\nu$.
 
-Soit $T:\mathbb{R}^d \to \mathbb{R}^p$. Les densités de probabilité $f$ sur $\mathbb{R}^n$ qui maximisent l'entropie $-\int f(x) \ln f(x)\nu(dx)$ sous la containte $E_{X\sim f}[T(X)]=c$, si elles existent, sont exactement de la forme $e^{\langle \theta, T(x)\rangle}/Z(\theta)$. 
+**A. Résultat non conditionnel (principe variationnel de Gibbs).** Soit $\theta$ tel que $Z(\theta)$ soit fini, et soit $p_\theta(x) = e^{\langle \theta, T(x)\rangle}/Z(\theta)$. Pour toute densité $f$ telle que les quantités ci-dessous soient bien définies, 
+$$\ent(f) + E_f[\langle \theta, T(X)\rangle] \leqslant \ln Z(\theta),$$
+avec égalité si et seulement si $f = p_\theta$. Autrement dit, sans contrainte, $p_\theta$ est l'unique densité qui maximise $\ent(f) + E_f[\langle \theta, T(X)\rangle]$, et ce maximum vaut $\ln Z(\theta)$.
+
+**B. Résultat contraint (principe de Boltzmann-Gibbs).** Les densités $f$ qui maximisent l'entropie $\ent(f)$ sous la contrainte $E_f[T(X)]=c$, si elles existent, sont exactement de la forme $p_\theta$, pour un paramètre $\theta$ tel que $E_\theta[T(X)] = c$.
+
 :::
 
-Le principe d'entropie de Boltzmann-Gibbs s'applique aussi aux lois empiriques et permet de retrouver exactement l'EMV. En effet, supposons que dans une expérience statistique, on n'aie pas accès à l'échantillon $x_1, \dotsc, x_n$, mais seulement à des « moyennes d'observables » : 
+*Démonstration du point A.* Soit $f$ une densité, et soit $p_\theta$ la densité exponentielle associée à $\theta$. Comme la divergence KL de $f$ vers $p_\theta$ est toujours positive, on sait que 
+$$-\int f \ln f \leqslant -\int f \ln p_\theta,$$
+avec égalité si et seulement si $f = p_\theta$. Or, $\ln p_\theta(x) = \langle \theta, T(x)\rangle - \ln Z(\theta)$, donc le membre de droite vaut 
+$$\ln Z(\theta) - E_f[\langle \theta, T(X)\rangle].$$
+Autrement dit, $\ent(f) \leqslant \ln Z(\theta) - E_f[\langle \theta, T(X)\rangle]$, ce qui est exactement l'inégalité annoncée. 
+
+
+Le résultat contraint s'applique aussi aux lois empiriques et permet de retrouver exactement l'EMV. En effet, supposons que dans une expérience statistique, on n'aie pas accès à l'échantillon $x_1, \dotsc, x_n$, mais seulement à des « moyennes d'observables » : 
 $$ \frac{1}{n}\sum_{i=1}^n T(x_i) = \bar{T}_n.$$
-Il est alors naturel de chercher $P$ parmi toutes les lois qui vérifient la contrainte $E_{X\sim P}[T(X)] = \bar{T}_n$, et *rien de plus*. Le principe de Boltzmann-Gibbs dit que les lois qui maximisent l'entropie sous cette contrainte sont exactement les lois exponentielles associées à $T$, et pour peu que le modèle soit identifiable (cf @thm-iden-expo), il n'y a qu'un seul paramètre qui garantit que $E_\theta[T(X)] = \bar{T}_n$. Ce paramètre est évidemment $\emv$. 
+Il est alors naturel de chercher $P$ parmi toutes les lois qui vérifient la contrainte $E_{X\sim P}[T(X)] = \bar{T}_n$, et *rien de plus*. Le point B dit que les lois qui maximisent l'entropie sous cette contrainte sont exactement les lois exponentielles associées à $T$, et pour peu que le modèle soit identifiable (cf @thm-iden-expo), il n'y a qu'un seul paramètre qui garantit que $E_\theta[T(X)] = \bar{T}_n$. Ce paramètre est évidemment $\emv$. 
 
 :::{exm-example-gaussien-entropie}
 
 
-**Démonstration.**
+**Démonstration du point B.**
 
-La démonstration générale de @thm-boltzmann-gibbs nécessite des outils de calcul des variations, puisqu'il s'agit d'un problème s'optimisation en dimension infinie. Ce n'est pas difficile formellement, mais garantir l'existence d'un maximiseur peut s'avérer technique^[Après discussion avec mes collègues, il y a consensus sur la nécessité d'utiliser un critère de compacité L1 de type Dunford-Pettis. ]. En revanche, l'esprit de la preuve est très simple : on écrit le lagrangien du problème contraint. Lorsque l'espace d'états $\mathcal{X}$ est fini, c'est très simple. On supposera donc que $\mathcal{X} = \{1, \dotsc, n\}$, et on cherche une loi de probabilité sur $\mathcal{X}$, disons $p=(p_1, \dotsc, p_n)$, qui vérifie la contrainte de moments $m(p)=0$, où
+La démonstration générale du point B nécessite des outils de calcul des variations, puisqu'il s'agit d'un problème d'optimisation en dimension infinie. Ce n'est pas difficile formellement, mais garantir l'existence d'un maximiseur peut s'avérer technique^[Après discussion avec mes collègues, il y a consensus sur la nécessité d'utiliser un critère de compacité L1 de type Dunford-Pettis. ]. En revanche, l'esprit de la preuve est très simple : on écrit le lagrangien du problème contraint. Lorsque l'espace d'états $\mathcal{X}$ est fini, c'est très simple. On supposera donc que $\mathcal{X} = \{1, \dotsc, n\}$, et on cherche une loi de probabilité sur $\mathcal{X}$, disons $p=(p_1, \dotsc, p_n)$, qui vérifie la contrainte de moments $m(p)=0$, où
 $$ m(p) = \sum_{i=1}^n p_i T(i) - c$$
 et qui maximise l'entropie $H(p)$, où $H(p)$ est le nombre de $[0, \infty]$ défini par
 $$H(p)= -\sum_{i=1}^n p_i \ln p_i.$$
@@ -76,7 +97,7 @@ $$\frac{1}{2} \left(\mathrm{tr}(\Sigma_2^{-1}\Sigma_1) + (\mu_2-\mu_1)^T\Sigma_2
 
 
 
-On va maintenant re-démontrer le principe d'entropie maximale de Boltzmann-Gibbs pour les lois gaussiennes. En soi, le théorème @thm-boltzmann-gibbs est suffisant : il suffit de prendre le moment défini par $T(x) = (x_i x_j)_{1\leqslant i,j\leqslant d}$ pour voir que les gaussiennes sont les lois d'entropie maximale sous contrainte de covariance. Cependant, il y a une autre démonstration, légèrement plus calculatoire mais plus directe. 
+On va maintenant re-démontrer le principe d'entropie maximale de Boltzmann-Gibbs pour les lois gaussiennes. En soi, le point B de @thm-boltzmann-gibbs est suffisant : il suffit de prendre le moment défini par $T(x) = (x_i x_j)_{1\leqslant i,j\leqslant d}$ pour voir que les gaussiennes sont les lois d'entropie maximale sous contrainte de covariance. Cependant, il y a une autre démonstration, légèrement plus calculatoire mais plus directe. 
 
 :::{#thm-maxent-gauss}
 
